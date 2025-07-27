@@ -13,11 +13,18 @@
 
 # dotenv files
 .env
+.vs/
+.vscode/
+.idea/
 
 # User-specific files
 *.rsuser
-*.suo
 *.user
+*.log
+*.tmp
+*.db
+*.DS_Store
+*.suo
 *.userosscache
 *.sln.docstates
 

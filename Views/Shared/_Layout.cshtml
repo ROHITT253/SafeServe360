@@ -25,6 +25,55 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
+
+                        @*Role-based and login-specific links *@
+                        @if (!User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Register">Register</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Login">Login</a>
+                            </li>
+                        }
+                        else
+                        {
+                            @* Dashboard Links Based on Roles *@
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" href="/Dashboard/Admin">Admin Dashboard</a>
+                                </li>
+                            }
+                            @if (User.IsInRole("QA Manager"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" href="/Dashboard/QA">QA Dashboard</a>
+                                </li>
+                            }
+                            @if (User.IsInRole("Kitchen Staff"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" href="/Dashboard/Kitchen">Kitchen Dashboard</a>
+                                </li>
+                            }
+                            @if (User.IsInRole("Supplier"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" href="/Dashboard/Supplier">Supplier Dashboard</a>
+                                </li>
+                            }
+                            @if (User.IsInRole("Auditor"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark" href="/Dashboard/Auditor">Auditor Dashboard</a>
+                                </li>
+                            }
+
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-page="/Logout">Logout</a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>

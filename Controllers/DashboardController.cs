@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
 
 namespace SafeServe360.Controllers
 {
@@ -8,44 +7,39 @@ namespace SafeServe360.Controllers
     [Route("api/[controller]")]
     public class DashboardController : ControllerBase
     {
-        // Accessible only by Admins
         [Authorize(Roles = "Admin")]
-        [HttpGet("admin-dashboard")]
+        [HttpGet("admin")]
         public IActionResult AdminDashboard()
         {
-            return Ok("Welcome Admin! You have access to the admin dashboard.");
+            return Ok("Welcome to the Admin Dashboard");
         }
 
-        // Accessible only by QA Manager
         [Authorize(Roles = "QA Manager")]
-        [HttpGet("qa-tasks")]
-        public IActionResult QATasks()
+        [HttpGet("qa")]
+        public IActionResult QAManagerDashboard()
         {
-            return Ok("Welcome QA Manager! Here are your QA tasks.");
+            return Ok("Welcome to the QA Manager Dashboard");
         }
 
-        // Accessible only by Kitchen Staff
         [Authorize(Roles = "Kitchen Staff")]
-        [HttpGet("kitchen-dashboard")]
-        public IActionResult KitchenDashboard()
+        [HttpGet("kitchen")]
+        public IActionResult KitchenStaffDashboard()
         {
-            return Ok("Welcome Kitchen Staff!");
+            return Ok("Welcome to the Kitchen Staff Dashboard");
         }
 
-        // Accessible only by Supplier
         [Authorize(Roles = "Supplier")]
-        [HttpGet("supplier-portal")]
-        public IActionResult SupplierPortal()
+        [HttpGet("supplier")]
+        public IActionResult SupplierDashboard()
         {
-            return Ok("Welcome Supplier!");
+            return Ok("Welcome to the Supplier Dashboard");
         }
 
         [Authorize(Roles = "Auditor")]
-        [HttpGet("audit-logs")]
-        public IActionResult ViewAuditLogs()
+        [HttpGet("auditor")]
+        public IActionResult AuditorDashboard()
         {
-            return Ok("Audit logs accessed by Auditor");
+            return Ok("Welcome to the Auditor Dashboard");
         }
     }
 }
-

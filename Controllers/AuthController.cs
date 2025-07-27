@@ -12,16 +12,16 @@ namespace SafeServe360.Controllers
     public class AuthController : ControllerBase
     {
         private readonly ApplicationDbContext _context;
-        private readonly JwtTokenHelper _jwtHelper; 
+        private readonly JwtTokenHelper _jwtHelper;
 
- 
+
         public AuthController(ApplicationDbContext context, JwtTokenHelper jwtHelper)
         {
             _context = context;
             _jwtHelper = jwtHelper;
         }
 
-        
+
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterRequestDto dto)
         {
@@ -69,6 +69,8 @@ namespace SafeServe360.Controllers
                 Role = user.RoleId
 
             });
+
         }
+
     }
 }
