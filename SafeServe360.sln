@@ -1,20 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-<<<<<<< HEAD
-VisualStudioVersion = 17.14.36221.1 d17.14
+VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Backend", "Backend\Backend.csproj", "{95A3E078-FF88-4AEB-9EA9-74DDBCD72BDD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SafeServe360", "SafeServe360.csproj", "{FF1BB4F2-C59B-F2C2-C197-899A382D25B3}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
-	ProjectSection(SolutionItems) = preProject
-		.gitignore = .gitignore
-	EndProjectSection
-=======
-VisualStudioVersion = 17.14.36202.13 d17.14
-MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SafeServe360", "SafeServe360.csproj", "{C18A90E2-09F1-47B2-BD6D-CD63D03A7B45}"
->>>>>>> dc7860e (Initial commit)
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SafeServeUI", "..\RestAPI\SafeServeUI\SafeServeUI.csproj", "{41B86688-B291-A31B-B437-BC9DEEE91E3A}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -22,26 +13,19 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-<<<<<<< HEAD
-		{95A3E078-FF88-4AEB-9EA9-74DDBCD72BDD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{95A3E078-FF88-4AEB-9EA9-74DDBCD72BDD}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{95A3E078-FF88-4AEB-9EA9-74DDBCD72BDD}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{95A3E078-FF88-4AEB-9EA9-74DDBCD72BDD}.Release|Any CPU.Build.0 = Release|Any CPU
-=======
-		{C18A90E2-09F1-47B2-BD6D-CD63D03A7B45}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C18A90E2-09F1-47B2-BD6D-CD63D03A7B45}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C18A90E2-09F1-47B2-BD6D-CD63D03A7B45}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C18A90E2-09F1-47B2-BD6D-CD63D03A7B45}.Release|Any CPU.Build.0 = Release|Any CPU
->>>>>>> dc7860e (Initial commit)
+		{FF1BB4F2-C59B-F2C2-C197-899A382D25B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF1BB4F2-C59B-F2C2-C197-899A382D25B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF1BB4F2-C59B-F2C2-C197-899A382D25B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF1BB4F2-C59B-F2C2-C197-899A382D25B3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{41B86688-B291-A31B-B437-BC9DEEE91E3A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{41B86688-B291-A31B-B437-BC9DEEE91E3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{41B86688-B291-A31B-B437-BC9DEEE91E3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{41B86688-B291-A31B-B437-BC9DEEE91E3A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-<<<<<<< HEAD
-		SolutionGuid = {3EDBAC6A-FDA4-4D54-8000-DEC5C21CE8C2}
-=======
-		SolutionGuid = {7C85D541-213D-4591-AE85-C0139707EC17}
->>>>>>> dc7860e (Initial commit)
+		SolutionGuid = {EE0D04CC-0B07-4DA1-8E4F-AEA96832D901}
 	EndGlobalSection
 EndGlobal

@@ -10,17 +10,18 @@ namespace SafeServe360.Data
 
         public DbSet<User> Users { get; set; }
         public DbSet<Role> Roles { get; set; }
+        public DbSet<Certification> Certifications { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<Role>().HasData(
-                new Role { RoleId = "Admin", RoleName = "Administrator" },
-                new Role { RoleId = "QA Manager", RoleName = "Quality Assurance Manager" },
-                new Role { RoleId = "Kitchen Staff", RoleName = "Kitchen Staff" },
-                new Role { RoleId = "Supplier", RoleName = "Supplier" },
-                new Role { RoleId = "Auditor", RoleName = "Auditor" } 
+                new Role { RoleId = "ADMIN", RoleName = "Administrator" },
+                new Role { RoleId = "QA", RoleName = "Quality Assurance Manager" },
+                new Role { RoleId = "KITCH", RoleName = "Kitchen Staff" },
+                new Role { RoleId = "SUP", RoleName = "Supplier" },
+                new Role { RoleId = "AUD", RoleName = "Auditor" } 
             );
         }
     }

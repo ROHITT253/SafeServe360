@@ -12,17 +12,17 @@ namespace SafeServe360.Migrations
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.InsertData(
-                table: "Roles",
-                columns: new[] { "RoleId", "RoleName" },
-                values: new object[,]
-                {
-                    { "Admin", "Administrator" },
-                    { "Auditor", "Auditor" },
-                    { "Kitchen Staff", "Kitchen Staff" },
-                    { "QA Manager", "Quality Assurance Manager" },
-                    { "Supplier", "Supplier" }
-                });
+            //migrationBuilder.InsertData(
+            //    table: "Roles",
+            //    columns: new[] { "RoleId", "RoleName" },
+            //    values: new object[,]
+            //    {
+            //        { "Admin", "Administrator" },
+            //        { "Auditor", "Auditor" },
+            //        { "Kitchen Staff", "Kitchen Staff" },
+            //        { "QA Manager", "Quality Assurance Manager" },
+            //        { "Supplier", "Supplier" }
+            //    });
         }
 
         /// <inheritdoc />
