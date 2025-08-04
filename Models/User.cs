@@ -9,5 +9,8 @@
         public string RoleId { get; set; } = null;
         public bool IsApproved { get; set; }
         public Role Role { get; set; } = null!;
+        public string? OtpCode { get; set; }
+        public DateTime? OtpExpiry { get; set; }
+
     }
 }

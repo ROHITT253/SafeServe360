@@ -95,15 +95,15 @@ namespace SafeServe360
                 app.UseHsts();
             }
 
-            app.UseHttpsRedirection();
+            app.UseHttpsRedirection();//Redirects HTTP to HTTPS.
             app.UseStaticFiles();
 
             app.UseRouting();
 
             // JWT Middleware
-            app.UseAuthentication();
-            app.UseAuthorization();
-
+            app.UseAuthentication();//verifies JWT token.
+            app.UseAuthorization();//enforces role-based restrictions.
+            //Enables Swagger UI at the app's root URL (/).
             app.UseSwagger();
             app.UseSwaggerUI(c =>
             {

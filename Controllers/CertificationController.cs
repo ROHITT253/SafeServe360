@@ -69,6 +69,29 @@ namespace SafeServe360.Controllers
             return Ok("Certification uploaded successfully.");
         }
 
+        [HttpPost("add")]
+        [Authorize]
+        public async Task<IActionResult> AddCertification([FromBody] CertificationDto dto)
+        {
+            var user = await _context.Users.FindAsync(dto.UserId);
+            if (user == null) return NotFound("User not found.");
+
+            var cert = new Certification
+            {
+                CertificationName = dto.CertificationName,
+                IssueDate = dto.IssueDate,
+                ExpiryDate = dto.ExpiryDate,
+                UserId = dto.UserId,
+                IssuedBy = "Admin" // or extract from JWT if required
+            };
+
+            _context.Certifications.Add(cert);
+            await _context.SaveChangesAsync();
+
+            return Ok("Certification uploaded successfully.");
+        }
+
+
         //  GET: View certifications for a specific user
         [HttpGet("user/{userId}")]
         [Authorize]
