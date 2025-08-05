@@ -1,0 +1,61 @@
+﻿@{
+    ViewData["Title"] = "QA Manager Dashboard";
+    var certs = ViewBag.ExpiringCerts as List<dynamic>; // Expiring certs from backend
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-4">
+        <h2 class="text-success mb-3">🧪 Welcome, QA Manager</h2>
+        <p class="lead">Monitor compliance, approve suppliers, and track certifications.</p>
+
+        <div class="row mt-4">
+            <!-- Approve Suppliers -->
+            <div class="col-md-6 mb-4">
+                <div class="card text-center shadow-sm border-success">
+                    <div class="card-body">
+                        <h4 class="card-title">✅ Approve Suppliers</h4>
+                        <p class="card-text">Validate and approve supplier compliance quickly.</p>
+                        <a href="#" class="btn btn-success btn-sm">Approve Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expiring Certifications -->
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-warning">
+                    <div class="card-body">
+                        <h4 class="card-title text-warning">⚠️ Expiring Certifications</h4>
+                        <p class="card-text">Certifications expiring within 30 days.</p>
+
+                        @if (certs != null && certs.Count > 0)
+                        {
+                            <table class="table table-bordered table-sm mt-3">
+                                <thead class="table-warning">
+                                    <tr>
+                                        <th>Certification</th>
+                                        <th>User</th>
+                                        <th>Expiry Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var cert in certs)
+                                    {
+                                        <tr>
+                                            <td>@cert.certificationName</td>
+                                            <td>@cert.userId</td>
+                                            <td>@Convert.ToDateTime(cert.expiryDate).ToString("dd-MMM-yyyy")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                        else
+                        {
+                            <p class="text-muted mt-3">No certifications expiring soon.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

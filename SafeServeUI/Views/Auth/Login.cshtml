@@ -1,0 +1,35 @@
+﻿@model SafeServeUI.DTOs.LoginRequestDto
+@{
+    ViewData["Title"] = "Login";
+}
+@* Outer Layout (Full Screen Centering) *@
+<div class="d-flex align-items-center justify-content-center vh-100 bg-light">
+    @* Card Container *@
+    <div class="card shadow-lg p-4" style="width: 400px; border-radius: 12px;">
+        @* Card Header *@
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-primary">SafeServe360</h2>
+            <p class="text-muted">Sign in to continue</p>
+        </div>
+
+        <form asp-action="Login" method="post">
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-semibold">Email Address</label>
+                <input asp-for="Email" class="form-control form-control-lg" placeholder="example@mail.com" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label fw-semibold">Password</label>
+                <input asp-for="Password" class="form-control form-control-lg" type="password" placeholder="********" />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg shadow-sm mt-3">Login</button>
+        </form>
+        @* Registration Link *@
+        <div class="text-center mt-3">
+            <p class="small">Don't have an account? <a asp-action="Register" class="fw-semibold text-primary">Register now</a></p>
+        </div>
+    </div>
+</div>
+
+

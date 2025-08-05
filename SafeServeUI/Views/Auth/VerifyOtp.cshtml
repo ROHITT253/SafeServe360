@@ -1,0 +1,29 @@
+﻿@model SafeServeUI.DTOs.OtpVerificationDto
+@{
+    ViewData["Title"] = "Verify OTP";
+}
+
+<div class="d-flex align-items-center justify-content-center vh-100 bg-light">
+    <div class="card shadow-lg p-4" style="width: 400px; border-radius: 12px;">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-primary">OTP Verification</h2>
+            <p class="text-muted">Enter the 6-digit OTP sent to your email.</p>
+        </div>
+
+        <form asp-action="VerifyOtp" method="post">
+            <input type="hidden" asp-for="Email" /> <!-- Hidden email field -->
+
+            <div class="mb-3">
+                <label asp-for="Otp" class="form-label fw-semibold">OTP Code</label>
+                <input asp-for="Otp" class="form-control form-control-lg" placeholder="Enter OTP" />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg shadow-sm mt-3">Verify & Login</button>
+        </form>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger mt-3">@ViewBag.Error</div>
+        }
+    </div>
+</div>

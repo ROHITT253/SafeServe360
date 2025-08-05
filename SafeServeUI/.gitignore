@@ -1,0 +1,46 @@
+﻿# Visual Studio files
+.vs/
+*.user
+*.suo
+*.vsidx
+
+# Build folders
+bin/
+obj/
+out/
+
+# Rider IDE files
+.idea/
+
+# ASP.NET temporary files
+*.dbmdl
+*.jfm
+
+# Logs
+*.log
+
+# Publish output
+wwwroot/dist/
+wwwroot/lib/
+
+# Secrets and config
+appsettings.Development.json
+appsettings.Local.json
+
+# Backup files
+*.bak
+*.tmp
+
+# Node.js (if using npm/yarn for frontend assets)
+node_modules/
+
+# IIS
+iisexpress/
+
+# Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+
+# Others
+*.ncrunchsolution
+*.ncrunchproject

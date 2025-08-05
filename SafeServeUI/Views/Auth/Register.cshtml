@@ -1,0 +1,52 @@
+﻿@model SafeServeUI.DTOs.RegisterRequestDto
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="d-flex align-items-center justify-content-center vh-100 bg-light">
+    <div class="card shadow-lg p-4" style="width: 400px; border-radius: 12px;">
+        @* Header Section (App Title & Subtitle) *@
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-primary">SafeServe360</h2>
+            <p class="text-muted">Create your account</p>
+        </div>
+        @* Form Declaration Declares a Razor form that posts to the Register action in AuthController *@
+        <form asp-action="Register" method="post">
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label fw-semibold">Full Name</label>
+                <input asp-for="Name" class="form-control form-control-lg" placeholder="Enter your name" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label fw-semibold">Email Address</label>
+                <input asp-for="Email" class="form-control form-control-lg" placeholder="example@mail.com" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label fw-semibold">Password</label>
+                <input asp-for="Password" class="form-control form-control-lg" type="password" placeholder="********" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RoleId" class="form-label fw-semibold">Select Role</label>
+                <select asp-for="RoleId" class="form-select form-select-lg">
+                    <option value="">-- Select Role --</option>
+                    <option value="ADMIN">Admin</option>
+                    <option value="QA">QA Manager</option>
+                    <option value="KITCH">Kitchen Staff</option>
+                    <option value="SUP">Supplier</option>
+                    <option value="AUD">Auditor</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 btn-lg shadow-sm mt-3">Register</button>
+        </form>
+
+        <div class="text-center mt-3">
+            <p class="small">Already have an account? <a asp-action="Login" class="fw-semibold text-primary">Login here</a></p>
+        </div>
+    </div>
+</div>
+
+
+

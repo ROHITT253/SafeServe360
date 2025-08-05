@@ -1,0 +1,121 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    var pendingUsers = ViewBag.PendingUsers as List<dynamic>;
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-4">
+        <h2 class="text-primary mb-3">👨‍💼 Welcome, Admin</h2>
+        <p class="lead">You have full access to manage users, certifications, and reports.</p>
+
+        <!-- ✅ Success/Error Alerts -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+
+        <!-- Admin Features Cards -->
+        <div class="row mt-4 mb-4">
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm p-3 border-primary">
+                    <h4>User Management</h4>
+                    <p>Approve and manage user accounts.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm p-3 border-success">
+                    <h4>Certifications</h4>
+                    <p>Review food safety certifications.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center shadow-sm p-3 border-warning">
+                    <h4>Reports</h4>
+                    <p>Generate system-wide reports.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ✅ Pending Users Table -->
+        <h4 class="text-secondary mt-4 mb-3">👤 Pending User Approvals</h4>
+        @if (pendingUsers != null && pendingUsers.Count > 0)
+        {
+            <table class="table table-striped table-bordered shadow-sm">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in pendingUsers)
+                    {
+                        <tr>
+                            <td>@user.name</td>
+                            <td>@user.email</td>
+                            <td>@user.roleId</td>
+                            <td>
+                                <form asp-action="ApproveUser" asp-route-userId="@user.userId" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-success btn-sm">✅ Approve</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <div class="alert alert-info">✅ All users are approved. No pending approvals.</div>
+        }
+
+        <!-- ✅ Reports Section -->
+        <h4 class="text-secondary mt-5 mb-3">📊 System Reports</h4>
+        <div class="card shadow-sm p-3">
+            <h5>User Approvals Log</h5>
+            <table class="table table-bordered table-hover mt-3" id="approvalsTable">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Filled dynamically via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        async function loadReports() {
+            const token = '@Context.Session.GetString("JWT")';
+            const headers = { "Authorization": `Bearer ${token}` };
+
+            // ✅ Fetch User Approvals Report
+            const approvalsRes = await fetch('https://localhost:7085/api/reports/user-approvals-log', { headers });
+            const approvals = await approvalsRes.json();
+            const approvalsTable = document.querySelector("#approvalsTable tbody");
+            approvals.forEach(a => {
+                approvalsTable.innerHTML += `<tr>
+                    <td>${a.name}</td>
+                    <td>${a.email}</td>
+                    <td>${a.role}</td>
+                    <td><span class="badge bg-success">Approved</span></td>
+                </tr>`;
+            });
+        }
+
+        loadReports();
+    </script>
+}

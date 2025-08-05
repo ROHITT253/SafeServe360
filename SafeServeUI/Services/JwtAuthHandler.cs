@@ -1,0 +1,28 @@
+﻿using System.Net.Http.Headers;
+
+namespace SafeServeUI.Services
+{
+    public class JwtAuthHandler : DelegatingHandler
+    {
+        private readonly IHttpContextAccessor _httpContextAccessor;
+
+        public JwtAuthHandler(IHttpContextAccessor httpContextAccessor)
+        {
+            _httpContextAccessor = httpContextAccessor;
+        }
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            // Retrieve JWT token from session
+            var token = _httpContextAccessor.HttpContext?.Session.GetString("JWT");
+
+            if (!string.IsNullOrEmpty(token))
+            {
+                // Attach JWT token to Authorization header
+                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            }
+
+            return await base.SendAsync(request, cancellationToken);
+        }
+    }
+}

@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Upload Certification";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg p-4" style="max-width: 600px; margin: auto;">
+        <h2 class="text-primary text-center mb-4">📄 Upload Certification</h2>
+
+        <form asp-action="Upload" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Certification Name</label>
+                <input name="CertificationName" class="form-control" placeholder="e.g., HACCP Level 2" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Issue Date</label>
+                <input name="IssueDate" type="date" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Expiry Date</label>
+                <input name="ExpiryDate" type="date" class="form-control" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Upload File</label>
+                <input name="File" type="file" class="form-control" accept=".pdf,.jpg,.png" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Upload Certification</button>
+        </form>
+    </div>
+</div>

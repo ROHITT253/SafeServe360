@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Approve Users";
+    var pendingUsers = ViewBag.PendingUsers as List<dynamic>;
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-3">👤 Approve Pending Users</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (pendingUsers != null && pendingUsers.Count > 0)
+    {
+        <table class="table table-striped table-bordered shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in pendingUsers)
+                {
+                    <tr>
+                        <td>@user.name</td>
+                        <td>@user.email</td>
+                        <td>@user.roleId</td>
+                        <td>
+                            <form asp-action="ApproveUser" asp-route-userId="@user.userId" method="post" style="display:inline;">
+                                <button type="submit" class="btn btn-success btn-sm">✅ Approve</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">✅ All users are approved. No pending approvals.</div>
+    }
+</div>
